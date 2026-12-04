@@ -45,23 +45,20 @@
 
     <!-- ✅ The scaling logic goes last -->
     <script>
-      window.addEventListener('load', () => {
+      function fitCanvas() {
         const canvas = document.querySelector('canvas');
-
-        function resizeCanvas() {
-          const scaleX = window.innerWidth / 500;
-          const scaleY = window.innerHeight / 400;
-          const scale = Math.min(scaleX, scaleY);
-          canvas.style.position = 'absolute';
-          canvas.style.left = '50%';
-          canvas.style.top = '50%';
-          canvas.style.transformOrigin = 'top left';
-          canvas.style.transform = `translate(-50%, -50%) scale(${scale})`;
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-      });
+        if (!canvas) return false;            // p5 hasn't created it yet
+        const scale = Math.min(window.innerWidth / 500, window.innerHeight / 400);
+        canvas.style.position = 'absolute';
+        canvas.style.left = '50%';
+        canvas.style.top = '50%';
+        canvas.style.transformOrigin = 'top left';
+        canvas.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        return true;
+      }
+      window.addEventListener('resize', fitCanvas);
+      // p5 creates the canvas only after it finishes loading assets, so keep checking until it exists
+      const waitForCanvas = setInterval(() => { if (fitCanvas()) clearInterval(waitForCanvas); }, 50);
     </script>
   </body>
 </html>
